@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Debrid Hash Extractor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🔗 Debrid Hash Extractor</h1>
+
+    <!-- Status Panel -->
+    <div class="status-panel">
+      <div id="status" class="status-message status-info">
+        Ready to extract hashes
+      </div>
+    </div>
+
+    <!-- Control Panel -->
+    <div class="control-panel">
+      <button id="extractBtn" class="btn btn-primary">
+        📄 Extract Current Page
+      </button>
+      <button id="extractAllBtn" class="btn btn-info">
+        📚 Extract All Pages
+      </button>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel">
+      <h3>⚙️ Settings</h3>
+      <div class="setting-row">
+        <label for="pageDelay">Page Delay (seconds):</label>
+        <input type="number" id="pageDelay" min="1" max="10" value="3" class="delay-input">
+      </div>
+      <div class="setting-row">
+        <label for="filterStatus">Filter by Status:</label>
+        <select id="filterStatus" class="filter-select">
+          <option value="all">All Statuses</option>
+          <option value="downloaded">Downloaded</option>
+          <option value="downloading">Downloading</option>
+          <option value="failed">Failed/Error</option>
+        </select>
+      </div>
+      <div class="setting-row">
+        <label for="apiKey">Real-Debrid API Key:</label>
+        <div class="api-key-group">
+          <input type="password" id="apiKey" class="delay-input api-key-input" placeholder="Enter API key">
+          <button id="toggleApiKey" class="btn btn-small btn-toggle" title="Show/Hide">👁</button>
+          <button id="saveApiKey" class="btn btn-small btn-success">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Panel (hidden by default) -->
+    <div id="progress" class="progress-panel" style="display: none;">
+      <div class="progress-header">
+        <span id="progressText">Processing...</span>
+        <button id="cancelBtn" class="btn btn-danger btn-small">Cancel</button>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+    </div>
+
+    <!-- Statistics Panel -->
+    <div class="stats-panel">
+      <h3>📊 Statistics</h3>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-label">Total Hashes:</span>
+          <span class="stat-value" id="totalCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Unique:</span>
+          <span class="stat-value" id="uniqueCount">0</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Current Page:</span>
+          <span class="stat-value" id="currentPage">-</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">Total Pages:</span>
+          <span class="stat-value" id="totalPages">-</span>
+        </div>
+        <div class="stat-item status-downloaded">
+          <span class="stat-label">✓ Downloaded:</span>
+          <span class="stat-value" id="downloadedCount">0</span>
+        </div>
+        <div class="stat-item status-downloading">
+          <span class="stat-label">⏳ Downloading:</span>
+          <span class="stat-value" id="downloadingCount">0</span>
+        </div>
+        <div class="stat-item status-failed">
+          <span class="stat-label">✗ Failed:</span>
+          <span class="stat-value" id="failedCount">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Export Panel -->
+    <div class="export-panel">
+      <h3>💾 Export</h3>
+      <div class="export-buttons">
+        <button id="exportJsonBtn" class="btn btn-success" disabled>
+          📋 JSON
+        </button>
+        <button id="exportCsvBtn" class="btn btn-success" disabled>
+          📊 CSV
+        </button>
+        <button id="exportTxtBtn" class="btn btn-success" disabled>
+          📝 TXT
+        </button>
+        <button id="clearBtn" class="btn btn-danger">
+          🗑️ Clear All
+        </button>
+      </div>
+    </div>
+
+    <!-- Real-Debrid Convert Panel -->
+    <div class="convert-panel">
+      <h3>🔓 Real-Debrid Convert</h3>
+      <div class="convert-buttons">
+        <button id="convertAllBtn" class="btn btn-primary" disabled>
+          🔗 Convert All & Copy Links
+        </button>
+        <button id="convertFilteredBtn" class="btn btn-info" disabled>
+          🔗 Convert Filtered & Copy Links
+        </button>
+      </div>
+      <div id="convertProgress" class="convert-progress" style="display: none;">
+        <div class="convert-progress-text" id="convertProgressText">Converting...</div>
+        <div class="progress-bar">
+          <div class="progress-fill convert-progress-fill" id="convertProgressFill"></div>
+        </div>
+        <button id="cancelConvertBtn" class="btn btn-danger btn-small">Cancel</button>
+      </div>
+      <div id="convertResult" class="convert-result" style="display: none;"></div>
+    </div>
+
+    <!-- Hash List -->
+    <div class="hash-list-container">
+      <h3>📦 Extracted Hashes</h3>
+      <div id="hashList" class="hash-list">
+        <div style="text-align: center; padding: 20px; color: #8b949e;">
+          No hashes extracted yet
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Debrid Hash Extractor Pro",
+  "version": "2.0.0",
+  "description": "Extract and manage torrent hashes from Debrid Media Manager with auto-pagination and advanced filtering",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "tabs",
+    "clipboardWrite"
+  ],
+  "host_permissions": [
+    "*://debridmediamanager.com/*",
+    "https://api.real-debrid.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Debrid Hash Extractor Pro"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://debridmediamanager.com/library*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
